@@ -1,9 +1,8 @@
-// Login form, with one-click buttons for the demo accounts.
+// Login form, with buttons that fill in a demo account's username (the password is never shown).
 import { useState, type FormEvent } from "react";
 import { messageOf } from "../api/client";
 import { useAuth } from "../auth";
 
-const DEMO_PASSWORD = "onboarding";
 const DEMO_ACCOUNTS = [
   { username: "employee", label: "Employee" },
   { username: "manager", label: "Manager" },
@@ -71,7 +70,7 @@ export default function LoginPage() {
         </button>
 
         <div className="demo-accounts">
-          <p className="muted">Demo accounts (password “{DEMO_PASSWORD}”):</p>
+          <p className="muted">Demo accounts: pick one, then enter the password you were given.</p>
           <div className="demo-buttons">
             {DEMO_ACCOUNTS.map((account) => (
               <button
@@ -79,7 +78,10 @@ export default function LoginPage() {
                 type="button"
                 className="button"
                 disabled={busy}
-                onClick={() => signIn(account.username, DEMO_PASSWORD)}
+                onClick={() => {
+                  setUsername(account.username);
+                  document.getElementById("password")?.focus();
+                }}
               >
                 {account.label}
               </button>

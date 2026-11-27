@@ -1,0 +1,4 @@
+# Docker builds the app itself; local build output and packages are not needed.
+node_modules
+dist
+*.tsbuildinfo
