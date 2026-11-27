@@ -1,5 +1,7 @@
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth";
+import { CallProvider } from "./calls";
+import CallScreen, { CallButton } from "./components/CallScreen";
 import { ChartIcon, ChatIcon, FileIcon, FlagIcon, TicketIcon, UsersIcon } from "./components/Icons";
 import Avatar from "./components/Avatar";
 import { LoadingState } from "./components/States";
@@ -22,7 +24,8 @@ export default function App() {
 
   const isAdmin = user.role === "admin";
   return (
-    <>
+    // One call connection per logged-in user, available on every page.
+    <CallProvider>
       <nav className="nav">
         <span className="brand">
           <span className="brand-mark" aria-hidden="true">
@@ -54,6 +57,7 @@ export default function App() {
             <UsersIcon /> Users
           </NavLink>
         )}
+        {!isAdmin && <CallButton />}
         <span className="user-chip">
           <Avatar name={user.display_name} />
           <span className="user-text">
@@ -77,6 +81,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/chat" replace />} />
         </Routes>
       </main>
-    </>
+      <CallScreen />
+    </CallProvider>
   );
 }

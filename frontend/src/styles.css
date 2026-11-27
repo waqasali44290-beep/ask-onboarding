@@ -876,3 +876,56 @@ h1 { background: var(--gradient); -webkit-background-clip: text; background-clip
 }
 @media (prefers-reduced-motion: reduce) { .mic-listening { animation: none; } }
 .speak-button { filter: none; opacity: 0.8; }
+
+/* Help-desk calls */
+.call-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  background: #10b981;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgb(16 185 129 / 0.35);
+}
+.call-nav:hover:not(:disabled) { background: #059669; }
+.call-nav:disabled { background: var(--surface-2); color: var(--muted); box-shadow: none; cursor: not-allowed; }
+.presence { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #9ca3af; }
+.presence-online { background: #bbf7d0; box-shadow: 0 0 0 3px rgb(187 247 208 / 0.4); }
+
+.call-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(15 10 30 / 0.55); backdrop-filter: blur(6px); }
+.call-card {
+  width: min(22rem, calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 2.25rem 1.5rem 1.75rem;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #075e54 0%, #128c7e 55%, #25d366 140%);
+  color: #fff;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
+}
+.call-avatar .avatar { width: 6rem; height: 6rem; font-size: 2rem; background: rgb(255 255 255 / 0.2); }
+.call-calling .call-avatar .avatar, .call-incoming .call-avatar .avatar { animation: call-pulse 1.4s ease-out infinite; }
+@keyframes call-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.45); }
+  100% { box-shadow: 0 0 0 26px rgb(255 255 255 / 0); }
+}
+.call-name { margin: 0.9rem 0 0; font-size: 1.4rem; font-weight: 700; }
+.call-status { margin: 0; opacity: 0.85; text-align: center; font-variant-numeric: tabular-nums; }
+.call-actions { display: flex; gap: 2.5rem; margin-top: 1.75rem; }
+.call-button { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border: none; border-radius: 50%; color: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / 0.25); }
+.call-button svg { width: 1.5rem; height: 1.5rem; }
+.call-accept { background: #22c55e; animation: call-pulse 1.4s ease-out infinite; }
+.call-decline { background: #ef4444; }
+.call-decline svg { transform: rotate(135deg); }
+.call-mute { background: rgb(255 255 255 / 0.2); }
+.call-muted { background: #fff; color: #075e54; }
+@media (prefers-reduced-motion: reduce) {
+  .call-avatar .avatar, .call-accept { animation: none !important; }
+}

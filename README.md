@@ -41,6 +41,7 @@ A full-stack app where new employees upload company documents (handbook, enginee
 - **Ticket management**: employees see their tickets, the help-desk reply and can mark them solved; admins filter by status, reply and resolve. The assistant drafts the ticket title, so opening one is a single click.
 - **Conversation sidebar**: reopen or delete past chats; follow-up questions ("can I carry them over?") use the previous question.
 - **Feedback and admin page**: thumbs up/down on answers; the admin page shows answers, no-answer rate, latency, tokens, cost and ratings.
+- **Call the help desk**: employees and managers press **Call help desk** (green dot = someone is online); every online admin gets a ringing call screen and the first to accept takes it. Live voice with a timer, mute and hang up, WhatsApp style. Audio goes browser to browser (WebRTC); the server only relays the call set-up over a WebSocket.
 - **Voice**: ask with the mic button (words appear as you speak, sent when you stop) and hear answers read aloud; voice questions are answered by voice automatically. Uses the browser Web Speech API: Chrome, Edge or Safari (in Chrome the audio is transcribed by Google).
 - **Suggested questions**: written per document at ingestion, shown under answers and on the welcome screen.
 
@@ -279,6 +280,14 @@ Scoring is keyword-based and transparent: an answer counts as correct only if it
 
 ![Users: roles, reporting lines, password reset, deactivate](docs/screenshots/09-users.png)
 
+**Incoming help-desk call (admin view)**
+
+![Incoming help-desk call](docs/screenshots/10-call-incoming.png)
+
+**Connected call (employee view)**
+
+![Connected call](docs/screenshots/11-call-connected.png)
+
 ---
 
 ## Known limitations
@@ -286,6 +295,7 @@ Scoring is keyword-based and transparent: an answer counts as correct only if it
 - No authentication: the ticket "user" is a name typed into the UI.
 - Ingestion runs as a FastAPI background task, not a durable job queue, so a crash during ingestion leaves the document marked `failed`.
 - Scanned PDFs (images only) are not OCR'd.
+- Calls work between browsers on the same machine or network. Across the internet they need HTTPS (browsers only allow the microphone on https or localhost) and usually a TURN relay server for strict firewalls. Call state is kept in memory, so it assumes one backend process.
 - The local LLM runs on CPU: expect about 10–20 seconds per answer, and about 40 seconds for the first question after start-up while the model loads into memory.
 - Follow-ups use only the previous question and answer, not the whole conversation.
 
