@@ -73,6 +73,18 @@ export default function CallScreen() {
   );
 }
 
+/** Admin switch: appear available for calls or not (remembered on the server). */
+export function AvailabilityToggle() {
+  const { available, setAvailable } = useCalls();
+  return (
+    <label className={`availability${available ? " availability-on" : ""}`} title="Employees can call you while this is on">
+      <input type="checkbox" role="switch" checked={available} onChange={(event) => setAvailable(event.target.checked)} />
+      <span className="switch" aria-hidden="true" />
+      {available ? "Taking calls" : "Calls off"}
+    </label>
+  );
+}
+
 /** Nav button for employees and managers; green dot when someone at the help desk is online. */
 export function CallButton() {
   const { helpdeskOnline, status, call } = useCalls();

@@ -107,6 +107,7 @@ class User(Base):
     role: Mapped[str] = mapped_column(Text)  # employee | manager | admin
     manager_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     is_active: Mapped[bool] = mapped_column(default=True)  # deactivated users can't log in
+    available_for_calls: Mapped[bool] = mapped_column(default=True)  # admins: the "taking calls" switch
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 
@@ -125,3 +126,16 @@ class OnboardingProgress(Base):
     task_id: Mapped[str] = mapped_column(Text, primary_key=True)
     score: Mapped[int | None]
     completed_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class CallLog(Base):
+    __tablename__ = "call_log"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    caller_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    answerer_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    status: Mapped[str] = mapped_column(Text)  # missed | answered
+    started_at: Mapped[datetime]
+    ended_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id", ondelete="SET NULL"))
+    dismissed: Mapped[bool] = mapped_column(default=False)

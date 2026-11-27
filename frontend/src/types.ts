@@ -98,6 +98,12 @@ export interface QuizItem {
   filename: string;
 }
 
+export interface MissedCall {
+  id: number;
+  caller_name: string;
+  started_at: string;
+}
+
 export interface Gap {
   topic: string;
   count: number;

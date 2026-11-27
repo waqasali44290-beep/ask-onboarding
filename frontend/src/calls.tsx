@@ -19,6 +19,8 @@ interface CallState {
   muted: boolean;
   message: string | null; // why a call ended
   helpdeskOnline: boolean;
+  available: boolean; // admins: taking calls right now
+  setAvailable: (available: boolean) => void;
   call: () => void;
   accept: () => void;
   decline: () => void;
@@ -40,6 +42,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
   const [muted, setMuted] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [helpdeskOnline, setHelpdeskOnline] = useState(false);
+  const [available, setAvailableState] = useState(false);
 
   const socket = useRef<WebSocket | null>(null);
   const callId = useRef<number | null>(null);
@@ -133,11 +136,17 @@ export function CallProvider({ children }: { children: ReactNode }) {
       case "presence":
         setHelpdeskOnline(event.helpdesk_online);
         break;
+      case "availability":
+        setAvailableState(event.available);
+        break;
+      case "no_answer":
+        finish("Nobody answered. The help desk can see your missed call and will get back to you.");
+        break;
       case "ringing":
         callId.current = event.call_id;
         break;
       case "unavailable":
-        finish("No one at the help desk is online right now. You can open a ticket instead.");
+        finish("Nobody at the help desk is available right now. They can see your missed call and will get back to you.");
         break;
       case "incoming":
         if (callId.current !== null) {
@@ -235,6 +244,8 @@ export function CallProvider({ children }: { children: ReactNode }) {
     finish(null);
   };
 
+  const setAvailable = (value: boolean) => send({ type: "availability", available: value });
+
   const toggleMute = () => {
     microphone.current?.then((stream) => stream.getAudioTracks().forEach((track) => (track.enabled = muted)));
     setMuted(!muted);
@@ -242,7 +253,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
 
   return (
     <CallContext.Provider
-      value={{ status, peer, startedAt, muted, message, helpdeskOnline, call, accept, decline, hangUp, toggleMute }}
+      value={{ status, peer, startedAt, muted, message, helpdeskOnline, available, setAvailable, call, accept, decline, hangUp, toggleMute }}
     >
       {children}
       <audio ref={remoteAudio} autoPlay />

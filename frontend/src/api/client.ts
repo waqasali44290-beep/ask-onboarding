@@ -1,5 +1,5 @@
 // All fetch calls to /api in one place. Streaming chat lives in stream.ts.
-import type { AdminStats, Gap, Journey, QuizItem, Conversation, ConversationSummary, DocumentDetail, DocumentInfo, NewTicket, Ticket, NewUser, Rating, TicketStatus, User, UserAdmin, UserChange, Visibility } from "../types";
+import type { AdminStats, Gap, MissedCall, Journey, QuizItem, Conversation, ConversationSummary, DocumentDetail, DocumentInfo, NewTicket, Ticket, NewUser, Rating, TicketStatus, User, UserAdmin, UserChange, Visibility } from "../types";
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
@@ -52,6 +52,9 @@ const json = (body: unknown): RequestInit => ({
 });
 
 export const api = {
+  missedCalls: () => request<MissedCall[]>("/calls/missed"),
+  missedCallToTicket: (id: number) => request<Ticket>(`/calls/${id}/ticket`, { method: "POST" }),
+  dismissMissedCall: (id: number) => request<void>(`/calls/${id}/dismiss`, { method: "POST" }),
   journey: () => request<Journey>("/onboarding"),
   markTask: (id: string, done: boolean) =>
     request<void>(`/onboarding/tasks/${id}`, { ...json({ done }), method: "PUT" }),

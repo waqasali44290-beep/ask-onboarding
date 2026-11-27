@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, messageOf } from "../api/client";
 import { useUser } from "../auth";
+import MissedCalls from "../components/MissedCalls";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import type { Ticket, TicketStatus } from "../types";
 
@@ -55,6 +56,8 @@ export default function TicketsPage() {
             ? "Your tickets and your team's. The help desk replies here."
             : "Questions you sent to the help desk. Their reply appears here."}
       </p>
+
+      {isAdmin && <MissedCalls onTicketCreated={load} />}
 
       {isManager && tickets && tickets.length > 0 && (
         <div className="segmented" role="group" aria-label="Whose tickets">

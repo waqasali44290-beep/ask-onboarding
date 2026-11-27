@@ -111,3 +111,16 @@ CREATE TABLE IF NOT EXISTS onboarding_progress (
     PRIMARY KEY (user_id, task_id)
 );
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS quiz JSONB NOT NULL DEFAULT '[]';
+
+-- Help-desk calls: admins choose when they take calls; every call is logged.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS available_for_calls BOOLEAN NOT NULL DEFAULT TRUE;
+CREATE TABLE IF NOT EXISTS call_log (
+    id           SERIAL PRIMARY KEY,
+    caller_id    INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    answerer_id  INT REFERENCES users(id) ON DELETE SET NULL,
+    status       TEXT NOT NULL CHECK (status IN ('missed', 'answered')),
+    started_at   TIMESTAMPTZ NOT NULL,
+    ended_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    ticket_id    INT REFERENCES tickets(id) ON DELETE SET NULL,  -- follow-up ticket for a missed call
+    dismissed    BOOLEAN NOT NULL DEFAULT FALSE
+);

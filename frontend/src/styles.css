@@ -929,3 +929,26 @@ h1 { background: var(--gradient); -webkit-background-clip: text; background-clip
 @media (prefers-reduced-motion: reduce) {
   .call-avatar .avatar, .call-accept { animation: none !important; }
 }
+
+/* Call availability switch (admins) */
+.availability { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem 0.35rem 0.4rem; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+.availability input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.availability .switch { position: relative; width: 2.1rem; height: 1.2rem; border-radius: 999px; background: #cbd5e1; transition: background 0.2s; }
+.availability .switch::after { content: ""; position: absolute; top: 0.15rem; left: 0.15rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: #fff; transition: transform 0.2s; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
+.availability-on { background: #dcfce7; color: #047857; }
+.availability-on .switch { background: #10b981; }
+.availability-on .switch::after { transform: translateX(0.9rem); }
+.availability:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Missed calls (admin, tickets page) */
+.missed { margin: 1.25rem 0; padding: 1rem 1.1rem; border-radius: var(--radius); background: #fff1f2; border-left: 4px solid #f43f5e; }
+.missed-title { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.6rem; font-size: 1rem; color: #be123c; }
+.missed ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.missed-call { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.7rem; border-radius: 10px; background: var(--surface); }
+.missed-text { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+.missed-text .muted { font-size: 0.82rem; }
+@media (prefers-color-scheme: dark) {
+  .missed { background: #3a1520; }
+  .missed-title { color: #fda4af; }
+  .availability-on { background: #064e3b; color: #6ee7b7; }
+}

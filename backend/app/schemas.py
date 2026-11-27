@@ -237,3 +237,9 @@ class QuizItem(BaseModel):
 class QuizResult(BaseModel):
     correct: int = Field(ge=0)
     total: int = Field(ge=1)
+
+
+class MissedCallOut(BaseModel):
+    id: int
+    caller_name: str
+    started_at: datetime

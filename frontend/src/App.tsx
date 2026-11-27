@@ -1,7 +1,7 @@
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth";
 import { CallProvider } from "./calls";
-import CallScreen, { CallButton } from "./components/CallScreen";
+import CallScreen, { AvailabilityToggle, CallButton } from "./components/CallScreen";
 import { ChartIcon, ChatIcon, FileIcon, FlagIcon, TicketIcon, UsersIcon } from "./components/Icons";
 import Avatar from "./components/Avatar";
 import { LoadingState } from "./components/States";
@@ -57,7 +57,7 @@ export default function App() {
             <UsersIcon /> Users
           </NavLink>
         )}
-        {!isAdmin && <CallButton />}
+        {isAdmin ? <AvailabilityToggle /> : <CallButton />}
         <span className="user-chip">
           <Avatar name={user.display_name} />
           <span className="user-text">
