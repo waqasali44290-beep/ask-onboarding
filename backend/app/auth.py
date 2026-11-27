@@ -50,21 +50,26 @@ def create_session(session: Session, user: User) -> str:
     return token
 
 
+def user_for_token(session: Session, token: str | None) -> User | None:
+    """The active user a session token belongs to, or None (missing, expired, deactivated)."""
+    if not token:
+        return None
+    return session.scalar(
+        select(User)
+        .join(UserSession, UserSession.user_id == User.id)
+        .where(UserSession.token_hash == token_hash(token), UserSession.expires_at > func.now(), User.is_active)
+    )
+
+
 def current_user(
     session: Session = Depends(get_session),
     token: str | None = Cookie(default=None, alias=SESSION_COOKIE),
 ) -> User:
     """FastAPI dependency: the logged-in user, or 401."""
-    if token:
-        user = session.scalar(
-            select(User)
-            .join(UserSession, UserSession.user_id == User.id)
-            .where(UserSession.token_hash == token_hash(token), UserSession.expires_at > func.now(),
-                   User.is_active)
-        )
-        if user:
-            return user
-    raise HTTPException(401, "Please log in.")
+    user = user_for_token(session, token)
+    if user is None:
+        raise HTTPException(401, "Please log in.")
+    return user
 
 
 def require_role(*roles: str):
