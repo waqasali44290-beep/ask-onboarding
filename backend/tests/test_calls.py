@@ -137,3 +137,15 @@ def test_missed_call_becomes_a_ticket_for_the_caller_or_is_dismissed(phones, cli
     login(client, "employee")
     assert [t["title"] for t in client.get("/api/tickets").json()] == ["Call back Test employee"]
     assert client.get("/api/calls/missed").status_code == 403
+
+
+def test_ice_servers_include_turn_only_when_configured(client, monkeypatch):
+    from app.config import settings
+
+    login(client, "employee")
+    assert len(client.get("/api/calls/ice-servers").json()) == 1  # STUN only
+    monkeypatch.setattr(settings, "turn_url", "turn:relay.example:80,turns:relay.example:443")
+    monkeypatch.setattr(settings, "turn_username", "u")
+    monkeypatch.setattr(settings, "turn_credential", "p")
+    turn = client.get("/api/calls/ice-servers").json()[1]
+    assert turn == {"urls": ["turn:relay.example:80", "turns:relay.example:443"], "username": "u", "credential": "p"}

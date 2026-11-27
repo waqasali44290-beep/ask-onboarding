@@ -27,5 +27,11 @@ class Settings(BaseSettings):
     demo_password: str = "onboarding"  # password of the demo accounts created on first start
     session_days: int = 7
 
+    # Optional TURN relay for calls. Without it, audio only flows when the two browsers can
+    # reach each other directly (STUN), which fails or stutters on many office/mobile networks.
+    turn_url: str = ""  # e.g. "turn:global.relay.metered.ca:80,turns:global.relay.metered.ca:443?transport=tcp"
+    turn_username: str = ""
+    turn_credential: str = ""
+
 
 settings = Settings()

@@ -17,7 +17,8 @@ from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisco
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.auth import SESSION_COOKIE, require_role, user_for_token
+from app.auth import SESSION_COOKIE, current_user, require_role, user_for_token
+from app.config import settings
 from app.db import SessionLocal, get_session
 from app.models import CallLog, Ticket, User
 from app.schemas import MissedCallOut, TicketOut
@@ -214,6 +215,17 @@ async def calls_socket(websocket: WebSocket):
         pass
     finally:
         await hub.disconnect(user.id, websocket)
+
+
+@router.get("/api/calls/ice-servers")
+def ice_servers(_: User = Depends(current_user)) -> list[dict]:
+    """Servers the browsers use to find a network path. Served from the backend so TURN
+    credentials stay in .env instead of being built into the frontend code."""
+    servers: list[dict] = [{"urls": "stun:stun.l.google.com:19302"}]
+    if settings.turn_url:
+        servers.append({"urls": settings.turn_url.split(","), "username": settings.turn_username,
+                        "credential": settings.turn_credential})
+    return servers
 
 
 # ---------- missed calls (admin) ----------

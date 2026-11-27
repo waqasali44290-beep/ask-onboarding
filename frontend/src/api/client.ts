@@ -52,6 +52,7 @@ const json = (body: unknown): RequestInit => ({
 });
 
 export const api = {
+  iceServers: () => request<RTCIceServer[]>("/calls/ice-servers"),
   missedCalls: () => request<MissedCall[]>("/calls/missed"),
   missedCallToTicket: (id: number) => request<Ticket>(`/calls/${id}/ticket`, { method: "POST" }),
   dismissMissedCall: (id: number) => request<void>(`/calls/${id}/dismiss`, { method: "POST" }),

@@ -3,6 +3,7 @@
 // Flow: employee presses "Call help desk" -> server rings all online admins -> one accepts ->
 // the caller's browser sends a WebRTC "offer", the admin's browser replies with an "answer",
 // both swap network candidates through the server, then audio flows directly between them.
+import { api } from "./api/client";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 export type CallStatus = "idle" | "calling" | "incoming" | "connecting" | "connected" | "ended";
@@ -28,9 +29,9 @@ interface CallState {
   toggleMute: () => void;
 }
 
-// A public STUN server lets each browser discover its own network address.
-// Enough on the same network; calls across strict firewalls would also need a TURN relay.
-const ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }];
+// Fallback if the server list can't be loaded. The backend adds a TURN relay when one is
+// configured in .env; without it, calls between different networks can be silent or choppy.
+const DEFAULT_ICE_SERVERS: RTCIceServer[] = [{ urls: "stun:stun.l.google.com:19302" }];
 const RECONNECT_MS = 3000;
 
 const CallContext = createContext<CallState | null>(null);
@@ -51,6 +52,11 @@ export function CallProvider({ children }: { children: ReactNode }) {
   const pendingCandidates = useRef<RTCIceCandidateInit[]>([]); // arrived before the offer/answer
   const stopTone = useRef<(() => void) | null>(null);
   const remoteAudio = useRef<HTMLAudioElement>(null);
+  const iceServers = useRef<RTCIceServer[]>(DEFAULT_ICE_SERVERS);
+
+  useEffect(() => {
+    api.iceServers().then((servers) => (iceServers.current = servers)).catch(() => {});
+  }, []);
 
   const send = (payload: object) => {
     if (socket.current?.readyState === WebSocket.OPEN) socket.current.send(JSON.stringify(payload));
@@ -84,18 +90,25 @@ export function CallProvider({ children }: { children: ReactNode }) {
   }, []);
 
   function openMicrophone(): Promise<MediaStream> {
-    microphone.current ??= navigator.mediaDevices.getUserMedia({ audio: true });
+    microphone.current ??= navigator.mediaDevices.getUserMedia({
+      // Browser voice processing: removes echo from speakers, background noise and volume jumps.
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
     return microphone.current;
   }
 
   function createConnection(stream: MediaStream): RTCPeerConnection {
-    const peerConnection = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+    const peerConnection = new RTCPeerConnection({ iceServers: iceServers.current });
     stream.getTracks().forEach((track) => peerConnection.addTrack(track, stream));
     peerConnection.onicecandidate = (event) => {
       if (event.candidate) send({ type: "signal", call_id: callId.current, data: { candidate: event.candidate.toJSON() } });
     };
     peerConnection.ontrack = (event) => {
-      if (remoteAudio.current) remoteAudio.current.srcObject = event.streams[0];
+      const audio = remoteAudio.current;
+      if (!audio) return;
+      audio.srcObject = event.streams[0] ?? new MediaStream([event.track]);
+      // autoPlay alone is sometimes ignored by the browser, leaving the call silent; start it explicitly.
+      audio.play().catch(() => {});
     };
     peerConnection.onconnectionstatechange = () => {
       if (peerConnection.connectionState === "connected") {
