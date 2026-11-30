@@ -910,3 +910,12 @@ h1 { color: var(--accent); width: fit-content; }
   .missed-title { color: #fda4af; }
   .availability-on { background: #064e3b; color: #6ee7b7; }
 }
+
+/* The chat page uses the full window width, so the conversation list sits at the left edge
+   instead of leaving an empty margin on wide screens. Other pages stay centred. */
+main:has(.chat-layout) { max-width: none; }
+
+/* Admins have the most nav items: on mid-size screens show only the avatar, not the name. */
+@media (max-width: 1400px) {
+  .user-text { display: none; }
+}
