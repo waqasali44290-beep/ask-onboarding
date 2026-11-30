@@ -1,4 +1,4 @@
-# Architecture — Ask Onboarding
+# Architecture
 
 
 ## Diagram
