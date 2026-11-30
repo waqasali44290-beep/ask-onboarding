@@ -8,7 +8,7 @@ type Filter = "all" | "unhelpful" | "unanswered";
 
 const FILTERS: { value: Filter; label: string; matches: (row: AnswerLog) => boolean }[] = [
   { value: "all", label: "All answers", matches: () => true },
-  { value: "unhelpful", label: "👎 Not helpful", matches: (row) => row.feedback === -1 },
+  { value: "unhelpful", label: "Not helpful", matches: (row) => row.feedback === -1 },
   { value: "unanswered", label: "Not in documents", matches: (row) => row.no_answer },
 ];
 
@@ -64,7 +64,7 @@ export default function AdminPage() {
         <Stat
           label="Helpful"
           value={rated ? `${Math.round((stats.thumbs_up / rated) * 100)}%` : "–"}
-          detail={`👍 ${stats.thumbs_up} · 👎 ${stats.thumbs_down}`}
+          detail={`${stats.thumbs_up} helpful, ${stats.thumbs_down} not helpful`}
         />
         <Stat
           label="Tokens"
@@ -87,7 +87,7 @@ export default function AdminPage() {
       {gaps === null ? (
         <LoadingState label="Finding gaps…" />
       ) : gaps.length === 0 ? (
-        <EmptyState title="No gaps found: every question had an answer 🎉" />
+        <EmptyState title="No gaps found: every question had an answer" />
       ) : (
         <ol className="gaps">
           {gaps.map((gap, index) => (
@@ -155,7 +155,7 @@ export default function AdminPage() {
                     {row.prompt_tokens === null ? "–" : (row.prompt_tokens + (row.completion_tokens ?? 0)).toLocaleString()}
                   </td>
                   <td className="numeric">{dollars(row.cost_usd)}</td>
-                  <td>{row.feedback === 1 ? "👍" : row.feedback === -1 ? "👎" : ""}</td>
+                  <td>{row.feedback === 1 ? "Helpful" : row.feedback === -1 ? "Not helpful" : ""}</td>
                 </tr>
               ))}
             </tbody>

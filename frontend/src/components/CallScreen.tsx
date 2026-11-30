@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useCalls } from "../calls";
 import Avatar from "./Avatar";
-import { PhoneIcon } from "./Icons";
+import { MicIcon, MicOffIcon, PhoneIcon } from "./Icons";
 
 function useTimer(startedAt: number | null): string {
   const [now, setNow] = useState(Date.now());
@@ -60,7 +60,7 @@ export default function CallScreen() {
                 aria-pressed={muted}
                 aria-label={muted ? "Unmute" : "Mute"}
               >
-                {muted ? "🔇" : "🎙️"}
+                {muted ? <MicOffIcon /> : <MicIcon />}
               </button>
             )}
             <button type="button" className="call-button call-decline" onClick={hangUp} aria-label="Hang up">

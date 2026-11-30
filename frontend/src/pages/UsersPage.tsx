@@ -116,7 +116,7 @@ export default function UsersPage() {
                       }
                       aria-label={`Manager of ${user.display_name}`}
                     >
-                      <option value="">— nobody —</option>
+                      <option value="">No manager</option>
                       {managers
                         .filter((manager) => manager.id !== user.id)
                         .map((manager) => (
@@ -225,7 +225,7 @@ function NewUserForm({ managers, onCreated }: { managers: UserAdmin[]; onCreated
         <label>
           Reports to
           <select className="input" value={form.manager_id} onChange={set("manager_id")}>
-            <option value="">— nobody —</option>
+            <option value="">No manager</option>
             {managers.map((manager) => (
               <option key={manager.id} value={manager.id}>
                 {manager.display_name}

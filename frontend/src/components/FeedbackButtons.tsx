@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { api } from "../api/client";
 import type { Rating } from "../types";
+import { ThumbDownIcon, ThumbUpIcon } from "./Icons";
 import SpeakButton from "./SpeakButton";
 
 interface Props {
@@ -39,7 +40,7 @@ export default function FeedbackButtons({ messageId, initial, text, autoSpeak }:
         title="Helpful"
         onClick={() => rate(1)}
       >
-        👍
+        <ThumbUpIcon />
       </button>
       <button
         type="button"
@@ -49,7 +50,7 @@ export default function FeedbackButtons({ messageId, initial, text, autoSpeak }:
         title="Not helpful"
         onClick={() => rate(-1)}
       >
-        👎
+        <ThumbDownIcon />
       </button>
       {failed && <span className="error-text">Couldn't save your rating.</span>}
       {rating !== null && !failed && <span className="muted feedback-thanks">Thanks for the feedback</span>}

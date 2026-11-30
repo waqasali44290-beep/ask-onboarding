@@ -207,12 +207,12 @@ function TicketCard({ ticket, isAdmin, isOwn, onChange }: CardProps) {
             </button>
             {ticket.response && !changed && (
               <button type="button" className="button button-learn" disabled={saving} onClick={publish}>
-                {ticket.document_id ? "↻ Update in knowledge base" : "📚 Add answer to knowledge base"}
+                {ticket.document_id ? "Update in knowledge base" : "Add answer to knowledge base"}
               </button>
             )}
           </div>
           {ticket.document_id && (
-            <p className="learned">✓ In the knowledge base: the assistant now answers this question by itself.</p>
+            <p className="learned">In the knowledge base: the assistant now answers this question by itself.</p>
           )}
         </div>
       ) : (

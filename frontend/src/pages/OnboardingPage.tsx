@@ -1,4 +1,4 @@
-// Onboarding journey: checklist with progress ring and badges, plus a quiz written from the documents.
+// Onboarding journey: checklist with a progress ring, plus a quiz written from the documents.
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, messageOf } from "../api/client";
@@ -41,32 +41,19 @@ export default function OnboardingPage() {
   const done = journey.tasks.filter((task) => task.done).length;
   const percent = Math.round((100 * done) / journey.tasks.length);
   const quizPassed = (journey.quiz_best ?? 0) >= journey.quiz_pass_percent;
-  const badges = [
-    { icon: "🚀", label: "First step", earned: done >= 1 },
-    { icon: "⚡", label: "Halfway there", earned: percent >= 50 },
-    { icon: "🏆", label: "All set", earned: percent === 100 },
-    { icon: "🧠", label: "Quiz master", earned: quizPassed },
-  ];
 
   return (
     <section className="page">
       <div className="journey-hero">
         <ProgressRing percent={percent} />
         <div>
-          <h1 className="hero-title">Welcome aboard, {user.display_name.split(" ")[0]}!</h1>
+          <h1 className="hero-title">Welcome, {user.display_name.split(" ")[0]}</h1>
           <p>
             {percent === 100
-              ? "You've finished your onboarding checklist. 🎉"
+              ? "You've finished your onboarding checklist."
               : `${done} of ${journey.tasks.length} steps done. Each step links to a question the assistant can answer.`}
           </p>
-          <ul className="badges">
-            {badges.map((badge) => (
-              <li key={badge.label} className={badge.earned ? "badge-earned" : "badge-locked"} title={badge.earned ? "Earned" : "Not yet"}>
-                <span aria-hidden="true">{badge.icon}</span> {badge.label}
-                <span className="visually-hidden">{badge.earned ? " (earned)" : " (not yet earned)"}</span>
-              </li>
-            ))}
-          </ul>
+          <p>{quizPassed ? `Quiz passed (best score ${journey.quiz_best}%).` : `Quiz not passed yet (pass mark ${journey.quiz_pass_percent}%).`}</p>
         </div>
       </div>
 
@@ -103,19 +90,12 @@ function ProgressRing({ percent }: { percent: number }) {
   return (
     <div className="ring" role="img" aria-label={`${percent}% of onboarding done`}>
       <svg viewBox="0 0 100 100" width="112" height="112">
-        <defs>
-          <linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6d4aff" />
-            <stop offset="100%" stopColor="#ec4899" />
-          </linearGradient>
-        </defs>
         <circle cx="50" cy="50" r={radius} className="ring-track" />
         <circle
           cx="50"
           cy="50"
           r={radius}
           className="ring-value"
-          stroke="url(#ring-gradient)"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - percent / 100)}
         />
@@ -201,7 +181,7 @@ function Quiz({ best, passPercent, onSaved }: { best: number | null; passPercent
         {chosen !== null && (
           <div className="quiz-feedback" role="status">
             <span>
-              {chosen === item.answer ? "✅ Correct!" : "❌ Not quite."} Source: <strong>{item.filename}</strong>
+              {chosen === item.answer ? "Correct." : "Not quite."} Source: <strong>{item.filename}</strong>
             </span>
             <button type="button" className="button button-primary" onClick={next}>
               {index + 1 < items.length ? "Next question" : "See my score"}
@@ -219,7 +199,7 @@ function Quiz({ best, passPercent, onSaved }: { best: number | null; passPercent
         <p className="quiz-score">{percent}%</p>
         <p>
           {correct} of {items.length} correct.{" "}
-          {percent >= passPercent ? "🧠 Quiz master badge earned!" : `Score ${passPercent}% to earn the Quiz master badge.`}
+          {percent >= passPercent ? "Quiz passed." : `You need ${passPercent}% to pass.`}
         </p>
         <button type="button" className="button button-primary" onClick={start}>
           Try again

@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api, messageOf } from "../api/client";
 import type { Ticket } from "../types";
-import { SparkleIcon } from "./Icons";
+import { PencilIcon } from "./Icons";
 
 interface Props {
   question: string;
@@ -51,7 +51,7 @@ export default function TicketPrompt({ question, conversationId }: Props) {
   if (ticket) {
     return (
       <p className="ticket-prompt ticket-done" role="status">
-        ✓ Ticket #{ticket.id} opened. <Link to="/tickets">View tickets</Link>
+        Ticket #{ticket.id} opened. <Link to="/tickets">View tickets</Link>
       </p>
     );
   }
@@ -61,7 +61,7 @@ export default function TicketPrompt({ question, conversationId }: Props) {
   if (title === null) {
     return (
       <p className="ticket-prompt muted" role="status">
-        <SparkleIcon /> Drafting a ticket for you…
+        <PencilIcon /> Drafting a ticket…
       </p>
     );
   }
@@ -69,7 +69,7 @@ export default function TicketPrompt({ question, conversationId }: Props) {
   return (
     <form className="ticket-prompt ticket-card" onSubmit={submit}>
       <label htmlFor="ticket-title" className="ticket-label">
-        <SparkleIcon /> Suggested ticket — edit it if you like
+        <PencilIcon /> Suggested ticket. Edit it before sending if needed.
       </label>
       <textarea
         id="ticket-title"

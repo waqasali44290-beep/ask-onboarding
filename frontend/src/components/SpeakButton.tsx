@@ -1,6 +1,7 @@
 // Reads an answer aloud; click again to stop.
 import { useEffect, useState } from "react";
 import { canSpeak, speak, stopSpeaking } from "../hooks/useSpeech";
+import { SpeakerIcon, StopIcon } from "./Icons";
 
 export default function SpeakButton({ text, autoPlay = false }: { text: string; autoPlay?: boolean }) {
   const [speaking, setSpeaking] = useState(false);
@@ -32,7 +33,7 @@ export default function SpeakButton({ text, autoPlay = false }: { text: string; 
         }
       }}
     >
-      {speaking ? "⏹" : "🔊"}
+      {speaking ? <StopIcon /> : <SpeakerIcon />}
     </button>
   );
 }

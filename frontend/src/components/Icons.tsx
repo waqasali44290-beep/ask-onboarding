@@ -95,8 +95,38 @@ export const UploadIcon = () => (
   </Icon>
 );
 
-export const SparkleIcon = () => (
+export const PencilIcon = () => (
   <Icon size={16}>
-    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
+    <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+  </Icon>
+);
+
+export const ThumbUpIcon = () => (
+  <Icon size={16}>
+    <path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7" />
+  </Icon>
+);
+
+export const ThumbDownIcon = () => (
+  <Icon size={16}>
+    <path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8a2 2 0 0 1 2-1.7H17" />
+  </Icon>
+);
+
+export const SpeakerIcon = () => (
+  <Icon size={16}>
+    <path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+  </Icon>
+);
+
+export const StopIcon = () => (
+  <Icon size={16}>
+    <rect x="6" y="6" width="12" height="12" rx="1" />
+  </Icon>
+);
+
+export const MicOffIcon = () => (
+  <Icon>
+    <path d="M2 2l20 20M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.6M19 10v2a7 7 0 0 1-.6 2.9M5 10v2a7 7 0 0 0 11.9 5M12 19v3" />
   </Icon>
 );

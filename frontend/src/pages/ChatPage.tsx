@@ -109,7 +109,7 @@ export default function ChatPage() {
           {history === "ready" && messages.length === 0 && (
             <div className="welcome">
               <h1>How can I help you get started?</h1>
-              <p className="muted">I answer from the company handbook, engineering wiki and IT guides — with sources.</p>
+              <p className="muted">I answer from the company handbook, engineering wiki and IT guides, and show where each answer comes from.</p>
               {hasReadyDocuments ? (
                 <div className="examples">
                   {examples.map((question) => (
@@ -173,8 +173,8 @@ export default function ChatPage() {
         </form>
         <p className="composer-hint muted">
           {voice.listening
-            ? "🎤 Listening… stop talking to send"
-            : voice.error ?? "Enter to send · Shift+Enter for a new line · 🎤 to ask by voice · Answers can take up to a minute"}
+            ? "Listening. Stop talking to send."
+            : voice.error ?? "Enter to send, Shift+Enter for a new line. Answers can take up to a minute."}
         </p>
       </section>
 
